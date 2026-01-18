@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Recommendation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="recommendations-page">
+
+<div class="main-container">
+
+  <header>
+    <div class="profile-header">
+      <h2>Add a Book Recommendation</h2>
+    </div>
+  </header>
+
+  <nav class="back-nav">
+    <div class="nav-container">
+      <a class="back-link" href="profile.html">← Back to Profile</a>
+    </div>
+  </nav>
+
+  <div class="profile-box">
+    <label>
+      Book Name:
+      <input type="text" id="bookNameInput" placeholder="Enter the book's name">
+    </label>
+
+    <label>
+      Book Description:
+      <textarea id="bookDescInput" placeholder="Enter a description..."></textarea>
+    </label>
+
+    <button id="recommendBookBtn" class="save-btn">Recommend</button>
+  </div>
+
+</div>
+
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (!currentUser) {
+  window.location.href = "index.html";
+}
+
+
+document.getElementById("recommendBookBtn").addEventListener("click", () => {
+  const bookName = document.getElementById("bookNameInput").value.trim();
+  const bookDesc = document.getElementById("bookDescInput").value.trim();
+
+  if (!bookName || !bookDesc) {
+    alert("Please enter both book name and description.");
+    return;
+  }
+
+  const allRecommendations = JSON.parse(localStorage.getItem("recommendations") || "[]");
+
+  allRecommendations.push({
+    author: currentUser.firstName + " " + currentUser.surname,
+    bookName,
+    description: bookDesc
+  });
+
+  localStorage.setItem("recommendations", JSON.stringify(allRecommendations));
+
+  alert("Recommendation added!");
+
+  window.location.href = "profile.html";
+});
+</script>
+
+</body>
+
+  <footer>
+    <ul>
+    <li><strong>&copy; 2026 Read Finder</strong></li>
+    </ul>
+
+    <ul>
+      <li><strong>Email:</strong> readfinder@gmail.com</li>
+      <li><strong>Phone number:</strong> +359 88 123 1234</li>
+    </ul>
+  </footer>
+
+</html>

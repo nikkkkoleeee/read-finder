@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="profile-page">
+
+<div class="main-container">
+
+  <header>
+    <div class="profile-header">
+      <h2>My Profile</h2>
+    </div>
+  </header>
+
+  <nav class="back-nav">
+    <div class="nav-container">
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+  </nav>
+
+  <div class="profile-content">
+
+    <div class="profile-left">
+      <div class="profile-top">
+        <div class="profile-info">
+          <p><strong>First Name:</strong> <span id="profileFirstName"></span></p>
+          <p><strong>Surname:</strong> <span id="profileSurname"></span></p>
+        </div>
+
+        <div class="profile-picture">
+          <img id="profilePreview" class="hidden" />
+          <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+          <button type="button" id="profilePicBtn">Choose profile picture</button>
+        </div>
+      </div>
+
+      <button id="saveProfileBtn" class="save-btn">Save Profile</button>
+    </div>
+
+<div class="profile-right">
+  <h3>My Recommendations</h3>
+  <ul id="userRecommendations"></ul>
+
+  <button id="addRecommendationBtn">Add Recommendation</button>
+</div>
+
+
+  </div>
+
+</div>
+
+<script src="js/profile.js"></script>
+</body>
+  <footer>
+    <ul>
+    <li><strong>&copy; 2026 Read Finder</strong></li>
+    </ul>
+
+    <ul>
+      <li><strong>Email:</strong> readfinder@gmail.com</li>
+      <li><strong>Phone number:</strong> +359 88 123 1234</li>
+    </ul>
+  </footer>
+</html>
